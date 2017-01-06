@@ -1,5 +1,6 @@
 Welcome to the Automate wiki!
 
+[[Message Body]]
 
 function OnFormSubmit(e) {
   createEvent_ ( e.namedValues );
