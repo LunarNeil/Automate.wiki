@@ -6,7 +6,7 @@ Make sure all the details are correct and familiarize yourself with our payment 
 
 --------------------------
 Organization: Color Test
-Contact Person: Color Test (NeilWickman@triton.edu)
+Contact Person: Color Test (NeilWickman-triton.edu)
 Date: 1/6/2017
 Time: 7:00 p.m.
 Program: Cosmic Colors
