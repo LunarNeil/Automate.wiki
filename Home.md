@@ -11,19 +11,30 @@ function OnFormSubmit(e) {
 
 
 
+
+
 function createEvent_ ( namedValues ) {
   //-------------------------------------------
   // ** LOADS local variables with client data from form. (Note: This could be done inline but I find this helps troubleshoot later.)
   // ** Notice titles can change here if you wish: I’m loading the Variable ‘Leader’ with the client entered ‘Name’ field.
   // ** From this point forward use the VAR names.
-  var Leader = namedValues.Name[0];
-  var School = namedValues.School[0];  
+  var Leader = namedValues.Contact[0];
+  var School = namedValues.Organization[0];  
   var GuestEmail = namedValues.Email[0];
   var EventDate = namedValues.Date[0];
   var EventStart = namedValues.Showtime[0];
   var Program = namedValues.Program[0];
+  var LunchPlan = namedValues.Lunch[0];
+  var Employee = namedValues.LogIn[0];
+  var Requests = namedValues.Requests[0];
+  var Size = namedValues.Size[0];
   var Timestamp = namedValues.Timestamp[0];
-  var Recipients = "cernanspacereservations@gmail.com," + GuestEmail;
+  var Grade = namedValues.Age[0];
+  var Phone = namedValues.Phone[0];
+  var Recipients = "cernanspacereservations@gmail.com,"; 
+  //var Recipients = "cernanspacereservations@gmail.com," + GuestEmail; 
+  
+
  
   //-------------------------------------------
   // ** Creates the Start and End dates from the form input to make the Calendar Event.
@@ -75,14 +86,13 @@ function createEvent_ ( namedValues ) {
     
   var Title = Program + "-" + School
   var options = { description:
-             	"Program: "+ Program + String.fromCharCode(13) +
-             	"---------------------------" + String.fromCharCode(13) +
-             	"Contact: "+ Leader + String.fromCharCode(13) +
-             	"Request made: " + Timestamp, location: "Cernan Earth and Space Center", guests: GuestEmail};
+                 "Program: "+ Program + ", " + Grade + String.fromCharCode(13) +
+             	"Contact: "+ Leader + " - " + GuestEmail + " - " + Phone + String.fromCharCode(13) +
+             	"Size: " + Size, location: "Cernan Earth and Space Center", guests: GuestEmail};
   
   // Enter date and time info onto a calendar event,
 
-     var cal = CalendarApp.getCalendarsByName('Pending')[0]; 
+     var cal = CalendarApp.getCalendarsByName('Official')[0]; 
      var event = cal.createEvent( Title, 
                                  new Date( EventDate + " " + startHour ), 
                                  new Date( EventDate + " " + endHour ), 
@@ -91,29 +101,50 @@ function createEvent_ ( namedValues ) {
   
 
 
+   
   //-------------------------------------------
-  // ** Email "Recipients" above (Director and Guest) the new program request.
- 
+  // ** Email that goes to everyone!
+  
   MailApp.sendEmail({
-  name: "Planetarium",
+  name: "Cernan Earth and Space Center",
   to: Recipients,
-  subject: "New Show Request"+ Program,
+  subject: "Planetarium Show Reservation for "+ School + ": " + Program,
   htmlBody: "<html><img src='http://www.triton.edu/uploadedImages/Content/Resources_and_Services/Cernan_Space_Center/Cernan_Space_Center_Banner.jpg?n=1621'><br>" +
 	"<z1 'style=color:rgb(0,0,0);font-size:8px'>" +
-	"Thank You " + Leader + ",<br><br>" +
-	"Your program is not ready until you receive a confirmation.<br><br>" +
-	"Please allow 3-5 days for this confirmation.<br>" +
-	"You have made the following Program request:<br>" +
-	" --------------------------<br>" +
-	"Program: " + Program + "<br>" +
+    "Thank you for choosing the Cernan Earth and Space Center for your destination.<br><br>" +
+    "Please review this confirmation carefully.<br><br>" +
+    "Make sure all the details are correct and familiarize yourself with our payment and cancellation policies.<br><br>" +
+    " --------------------------<br>" +
+    "Organization: " + School + "<br>" +
+	"Contact Person: " + Leader + " (" + GuestEmail + ")" + "<br>" +
 	"Date: " + EventDate + "<br>" +
-	"Time: " + EventStart + "<br>" +
-	" --------------------------<br>" +
-	Leader + "<br>" +
-	GuestEmail + "<br>" +
-	" --------------------------<br>" +
-	"Request made:" + Timestamp + "<br>" +
-	"</z1></html>",
+    "Time: " + EventStart + "<br>" +
+    "Program: " + Program + "<br>" +
+    "Number Attending: " + Size + "<br>" +
+    " --------------------------<br>" +
+    "Special Requests: " + Requests + "<br>" +
+    " --------------------------<br>" +
+    "Lunch Plans: " + LunchPlan + "<br>" +
+    " --------------------------<br>" +
+    "Reservation taken by " + Employee + " on " + Timestamp + "<br><br>" +
+    "Payment Details:" + "<br>" +
+    "There is a $50 MINIMUM fee for each program regardless of number of viewers in your group." + "<br>" +
+    "One chaperone or adult teacher is admitted free for every 10 viewers IF paying in bulk." + "<br>" +
+    "Payment is due on the day of your visit unless arrangements have been made in advance." + "<br>" +
+    "Make checks payable to Triton College. Visa, Mastercard, American Express, and cash all accepted." + "<br><br>" +
+    "Show Cancellation Fee:" + "<br>" +
+    "Groups who fail to show or who cancel their reservations less than two weeks before their scheduled visit may be required to pay a cancellation fee of $20 (for smaller groups) or $0.75 per reserved seat per canceled show (for larger groups). Exceptions to this policy include instances of extreme weather, transportation failures, and similar unavoidable consequences. Re-booking and attendance a re-scheduled program will waive the cancellation fee." + "<br><br>" +
+    "Before your visit:" + "<br>" +
+    "Very important!  Notify us immediately if the number of people in your group increases or decreases. The planetarium only seats 93 people." + "<br>" +
+    "Please let us know in advance if you have any students who need special accomodations." + "<br>" +
+    "Plan for a full hour in the Planetarium to allow for answering questions and other fun activities." + "<br>" +
+    "On the Date of your Visit:" + "<br><br>" +
+    "Bring this confirmation with you on the day of your visit." + "<br>" +
+    "Let us know when you check in and pay if your group will be shopping in the Star Store." + "<br>" +
+    "If you are bringing lunches with you, pack them in large boxes or containers for easier transport and so they can be stored in the office during your program." + "<br>" +
+    "Teachers get 25% off any gift shop purchase made on the day of your visit (except for autographed books)." + "<br><br>" +
+    "We look forward to seeing you soon at the Cernan Earth and Space Center!" + "<br>" +
+    "Out of this World -- In Your Neighborhood!" + "<br>" +
+    "</z1></html>",
                	});
                                    	}
-  
